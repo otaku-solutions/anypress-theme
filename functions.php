@@ -555,3 +555,138 @@ function anypress_sells_products() {
 	}
 	return (int) ( wp_count_posts( 'fluent-products' )->publish ?? 0 ) > 0;
 }
+
+/**
+ * FluentComments in the post templates.
+ *
+ * FluentComments doesn't place itself on block themes, and once it handles a post type it turns away comments sent
+ * through WordPress's own form. So when its block is registered, the theme puts that block after each Comments block
+ * in its templates (the Block Hooks API, so the owner can still move or remove it in the Site Editor, and FluentComments'
+ * settings screen sees it placed). On a post FluentComments handles, only its block shows; on any other, only the
+ * Comments block, as before.
+ *
+ * @param string[]                        $hooked   Block types hooked at this position.
+ * @param string                          $position Where, relative to the anchor block.
+ * @param string                          $anchor   The anchor block type.
+ * @param WP_Block_Template|WP_Post|array $context  The template, template part or pattern being built.
+ * @return string[]
+ */
+function anypress_fluent_comments_hook( $hooked, $position, $anchor, $context ) {
+	unset( $context );
+	if ( 'after' === $position && 'core/comments' === $anchor && anypress_has_fluent_comments() ) {
+		$hooked[] = 'fluent-comments/comments';
+	}
+	return $hooked;
+}
+add_filter( 'hooked_block_types', 'anypress_fluent_comments_hook', 10, 4 );
+
+/**
+ * Marks the FluentComments block the theme puts in, so it only shows where FluentComments handles the post type.
+ *
+ * @param array|null $block    The parsed block WordPress would insert.
+ * @param string     $type     The hooked block type.
+ * @param string     $position Where, relative to the anchor block.
+ * @param array      $anchor   The parsed anchor block.
+ * @return array|null
+ */
+function anypress_fluent_comments_block( $block, $type, $position, $anchor ) {
+	unset( $type, $position, $anchor );
+	if ( null !== $block ) {
+		$block['attrs']['className'] = 'anypress-comments';
+	}
+	return $block;
+}
+add_filter( 'hooked_block_fluent-comments/comments', 'anypress_fluent_comments_block', 10, 4 );
+
+/**
+ * Whether FluentComments is on and its block is registered.
+ *
+ * @return bool
+ */
+function anypress_has_fluent_comments() {
+	return class_exists( '\FluentComments\App\Services\Helper' )
+		&& WP_Block_Type_Registry::get_instance()->is_registered( 'fluent-comments/comments' );
+}
+
+/**
+ * Whether FluentComments handles comments on the post a block renders for (its Comments → FluentComments post types).
+ *
+ * @param WP_Block|null $instance The block being rendered.
+ * @return bool
+ */
+function anypress_fluent_comments_handles( $instance ) {
+	if ( ! anypress_has_fluent_comments() ) {
+		return false;
+	}
+	$post_id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+	$type    = $post_id ? get_post_type( $post_id ) : false;
+	return $type && \FluentComments\App\Services\Helper::isFluentCommentsPostType( $type );
+}
+
+/**
+ * The Comments block shows nothing on a post FluentComments handles: its block, after it, shows the comments.
+ *
+ * @param string        $content  The block's HTML.
+ * @param array         $block    The parsed block.
+ * @param WP_Block|null $instance The block being rendered.
+ * @return string
+ */
+function anypress_core_comments_render( $content, $block, $instance = null ) {
+	unset( $block );
+	return anypress_fluent_comments_handles( $instance ) ? '' : $content;
+}
+add_filter( 'render_block_core/comments', 'anypress_core_comments_render', 10, 3 );
+
+/**
+ * The FluentComments block the theme put in shows nothing on a post FluentComments doesn't handle, where the Comments
+ * block shows instead. A FluentComments block the owner placed by hand always shows.
+ *
+ * @param string        $content  The block's HTML.
+ * @param array         $block    The parsed block.
+ * @param WP_Block|null $instance The block being rendered.
+ * @return string
+ */
+function anypress_fluent_comments_render( $content, $block, $instance = null ) {
+	if ( 'anypress-comments' !== ( $block['attrs']['className'] ?? '' ) ) {
+		return $content;
+	}
+	return anypress_fluent_comments_handles( $instance ) ? $content : '';
+}
+add_filter( 'render_block_fluent-comments/comments', 'anypress_fluent_comments_render', 10, 3 );
+
+/**
+ * FluentComments takes the site's colours, type and corners from the style the owner picked, through its own CSS
+ * variables. Nothing is added on sites without FluentComments.
+ */
+function anypress_fluent_comments_styles() {
+	if ( ! defined( 'FLUENT_COMMENTS_VERSION' ) ) {
+		return;
+	}
+	$color = fn( $slug ) => 'var(--wp--preset--color--' . $slug . ')';
+	$vars  = array(
+		'--fcom-primary-text'         => $color( 'main' ),
+		'--fcom-secondary-text'       => $color( 'secondary' ),
+		'--fcom-text-off'             => $color( 'secondary' ),
+		'--fcom-text-link'            => $color( 'primary' ),
+		'--fcom-primary-bg'           => $color( 'base' ),
+		'--fcom-secondary-bg'         => $color( 'tertiary' ),
+		'--fcom-secondary-content-bg' => $color( 'tertiary' ),
+		'--fcom-active-bg'            => $color( 'tertiary' ),
+		'--fcom-light-bg'             => $color( 'border-light' ),
+		'--fcom-highlight-bg'         => $color( 'primary-accent' ),
+		'--fcom-primary-border'       => $color( 'border-light' ),
+		'--fcom-primary-button'       => $color( 'primary' ),
+		'--fcom-primary-button-text'  => $color( 'base' ),
+		'--fcom-font-size-base'       => 'var(--wp--preset--font-size--small)',
+		'--fcom-font-size-title'      => 'var(--wp--preset--font-size--large)',
+	);
+	$css = '.fluent-comments-block{';
+	foreach ( $vars as $name => $value ) {
+		$css .= $name . ':' . $value . ';';
+	}
+	// The block sets its corner on itself, so the theme's corner goes on what is inside it.
+	$css .= 'font-family:inherit}.fluent-comments-block>*{--fcom-radius:var(--wp--preset--border-radius--sm)}';
+	$css .= '.fluent-comments-block :is(input,textarea,button){font-family:inherit}';
+	wp_add_inline_style( 'anypress', $css );
+}
+add_action( 'wp_enqueue_scripts', 'anypress_fluent_comments_styles', 20 );
