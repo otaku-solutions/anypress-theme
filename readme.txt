@@ -3,7 +3,7 @@ Contributors: otakusolutions
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.24.0
+Stable tag: 0.25.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,9 @@ Source: https://github.com/google/fonts/tree/main/ofl/literata
 Placeholder images in assets/images and screenshot.png were made for this theme and are GPLv3 or later.
 
 == Changelog ==
+
+= 0.25.0 =
+* Works with FluentComments: when it is on, posts show its comment form and comments (AJAX posting, spam protection with no CAPTCHA) in place of the standard comment form, in the site's own colours, type and corners. The block sits after the Comments block in the post templates, so it can be moved or removed in the Site Editor.
 
 = 0.24.0 =
 * Thirteen new starter pages, from the guides of the Fluent plugins' makers, each a fully designed page with photos, counters, carousels, price lists and the form or calendar as its centrepiece: Request a quote, Project inquiry, Client onboarding, Home valuation (real estate), Order online and Menu (restaurants), Plan your visit (churches), Book a consultation, Book an appointment for a dental practice and for a salon, Classes and booking (studios and gyms), and Cancellation and Return policies.

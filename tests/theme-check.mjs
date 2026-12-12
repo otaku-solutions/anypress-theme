@@ -13,6 +13,7 @@
 //   - every colour palette passes WCAG AA contrast (4.5:1) in every section style (contrast.mjs)
 //   - WordPress lists the colour and typography style variations
 //   - a page with every pattern renders without PHP errors; screenshots at phone and desktop width
+//   - with FluentComments on, posts show its comment block instead of the Comments block's form
 //
 // Kit patterns use the AnyPress Blocks plugin (Popup, Carousel, Counter, Map), which the check installs from its latest
 // release (ANYPRESS_BLOCKS_ZIP) or mounts from a local folder (ANYPRESS_BLOCKS). Its blocks render on the server, so the
@@ -51,6 +52,9 @@ const SHOTS = resolve(process.env.SHOTS || resolve(HERE, 'shots'));
 const SERVE = process.argv.includes('--serve');
 const BLOCKS_DIR = process.env.ANYPRESS_BLOCKS ? resolve(process.env.ANYPRESS_BLOCKS) : null;
 const BLOCKS_ZIP = process.env.ANYPRESS_BLOCKS_ZIP || 'https://github.com/otaku-solutions/anypress-blocks/releases/latest/download/anypress-blocks.zip';
+// FluentComments (WPManageNinja's comments plugin), installed off: the check turns it on to see the theme put its block
+// where the comments go.
+const FLUENT_COMMENTS_ZIP = process.env.FLUENT_COMMENTS_ZIP || 'https://downloads.wordpress.org/plugin/fluent-comments.latest-stable.zip';
 const ANYPRESS_BLOCKS = ['anypress/popup', 'anypress/carousel', 'anypress/counter', 'anypress/map'];
 
 const failures = [];
@@ -71,6 +75,7 @@ const cli = await runCLI({
             BLOCKS_DIR
                 ? { step: 'activatePlugin', pluginPath: 'anypress-blocks/anypress-blocks.php' }
                 : { step: 'installPlugin', pluginData: { resource: 'url', url: BLOCKS_ZIP }, options: { activate: true } },
+            { step: 'installPlugin', pluginData: { resource: 'url', url: FLUENT_COMMENTS_ZIP }, options: { activate: false } },
             { step: 'setSiteOptions', options: { blogname: 'Springfield Roofing', blogdescription: 'Family-run roofers since 2001' } },
         ],
     },
@@ -213,6 +218,35 @@ for (const [tpl, id] of Object.entries(extra)) {
     const ok = tpl.includes('sidebar') ? hasBody && hasAside : hasBody && t.includes('--wp--style--global--wide-size');
     ok ? pass(`${tpl} template renders${tpl.includes('sidebar') ? ' with the sidebar' : ' at wide width'}`) : fail(`${tpl} template: body ${hasBody}, sidebar ${hasAside}`);
 }
+// FluentComments: off, a post shows the Comments block's form; on, its own block instead, and its settings screen finds
+// the block placed in the post templates.
+const commented = await php(`
+    $out = [];
+    foreach (['single', 'single-with-sidebar'] as $tpl) {
+        $id = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'comment_status' => 'open', 'post_title' => 'Comments on ' . $tpl, 'post_name' => 'comments-' . $tpl, 'post_content' => '<!-- wp:paragraph --><p>A post to comment on</p><!-- /wp:paragraph -->']);
+        if ('single' !== $tpl) update_post_meta($id, '_wp_page_template', $tpl);
+        wp_insert_comment(['comment_post_ID' => $id, 'comment_author' => 'Rosa Diaz', 'comment_author_email' => 'rosa@anypress.example', 'comment_content' => 'Great read, thank you for ' . $tpl . '.', 'comment_approved' => 1]);
+        $out[$tpl] = $id;
+    }
+    echo json_encode($out);`);
+const commentsOn = async (on) => {
+    for (const [tpl, id] of Object.entries(commented)) {
+        const t = await (await fetch(`${base}/?p=${id}`)).text();
+        const fluent = t.includes('fluent-comments-block');
+        const core = t.includes('wp-block-post-comments-form');
+        const shown = t.includes(`Great read, thank you for ${tpl}.`);
+        const ok = on ? fluent && !core && shown : core && !fluent && shown;
+        ok ? pass(`${tpl}: ${on ? "FluentComments' form and comments, no core form" : 'the Comments block, with FluentComments off'}`)
+            : fail(`${tpl} with FluentComments ${on ? 'on' : 'off'}: FluentComments ${fluent}, core form ${core}, comment shown ${shown}`);
+    }
+};
+await commentsOn(false);
+await php(`activate_plugin('fluent-comments/fluent-comments.php'); echo 1;`);
+await commentsOn(true);
+const scan = await php(`echo json_encode(\\FluentComments\\App\\Services\\TemplateScanner::scan());`);
+scan.length && scan.every((r) => r.has_block) ? pass("FluentComments' settings find its block in the post template")
+    : fail(`FluentComments' template scan: ${JSON.stringify(scan)}`);
+await php(`deactivate_plugins('fluent-comments/fluent-comments.php'); echo 1;`);
 // Site details: the contact sections are bound to AnyPress Blocks' site details. Without them (an older Blocks, or none)
 // they show their demo text; with them, the business's own details.
 const details = await php(`
