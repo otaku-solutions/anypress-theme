@@ -231,8 +231,9 @@ const commented = await php(`
     echo json_encode($out);`);
 const commentsOn = async (on) => {
     for (const [tpl, id] of Object.entries(commented)) {
-        const t = await (await fetch(`${base}/?p=${id}`)).text();
-        const fluent = t.includes('fluent-comments-block');
+        // Only rendered markup counts: the theme's inline CSS and FluentComments' bootstrap JSON hold the same words.
+        const t = (await (await fetch(`${base}/?p=${id}`)).text()).replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+        const fluent = /class="[^"]*\bfluent-comments-block\b/.test(t);
         const core = t.includes('wp-block-post-comments-form');
         const shown = t.includes(`Great read, thank you for ${tpl}.`);
         const ok = on ? fluent && !core && shown : core && !fluent && shown;
@@ -243,6 +244,14 @@ const commentsOn = async (on) => {
 await commentsOn(false);
 await php(`activate_plugin('fluent-comments/fluent-comments.php'); echo 1;`);
 await commentsOn(true);
+// The block the theme added stays hidden on a post type FluentComments doesn't handle, even with an extra class added.
+const extraClass = await php(`
+    $page = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'A page']);
+    $block = ['blockName' => 'fluent-comments/comments', 'attrs' => ['className' => 'anypress-comments is-style-extra']];
+    $instance = new WP_Block($block, ['postId' => $page]);
+    echo json_encode('' === anypress_fluent_comments_render('<div>shown</div>', $block, $instance) ? 'hidden' : 'shown');`);
+extraClass === 'hidden' ? pass('the added block with an extra class stays hidden where FluentComments is off')
+    : fail(`the added block with an extra class: ${extraClass}`);
 const scan = await php(`echo json_encode(\\FluentComments\\App\\Services\\TemplateScanner::scan());`);
 scan.length && scan.every((r) => r.has_block) ? pass("FluentComments' settings find its block in the post template")
     : fail(`FluentComments' template scan: ${JSON.stringify(scan)}`);

@@ -647,7 +647,7 @@ add_filter( 'render_block_core/comments', 'anypress_core_comments_render', 10, 3
  * @return string
  */
 function anypress_fluent_comments_render( $content, $block, $instance = null ) {
-	if ( 'anypress-comments' !== ( $block['attrs']['className'] ?? '' ) ) {
+	if ( ! in_array( 'anypress-comments', preg_split( '/\s+/', (string) ( $block['attrs']['className'] ?? '' ) ), true ) ) {
 		return $content;
 	}
 	return anypress_fluent_comments_handles( $instance ) ? $content : '';
