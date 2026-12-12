@@ -232,7 +232,11 @@ const commented = await php(`
 const commentsOn = async (on) => {
     for (const [tpl, id] of Object.entries(commented)) {
         // Only rendered markup counts: the theme's inline CSS and FluentComments' bootstrap JSON hold the same words.
-        const t = (await (await fetch(`${base}/?p=${id}`)).text()).replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+        let t = await (await fetch(`${base}/?p=${id}`)).text();
+        for (let prev; prev !== t; ) {
+            prev = t;
+            t = t.replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+        }
         const fluent = /class="[^"]*\bfluent-comments-block\b/.test(t);
         const core = t.includes('wp-block-post-comments-form');
         const shown = t.includes(`Great read, thank you for ${tpl}.`);
