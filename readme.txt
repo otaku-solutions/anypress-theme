@@ -3,7 +3,7 @@ Contributors: otakusolutions
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.25.0
+Stable tag: 0.25.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,9 @@ Source: https://github.com/google/fonts/tree/main/ofl/literata
 Placeholder images in assets/images and screenshot.png were made for this theme and are GPLv3 or later.
 
 == Changelog ==
+
+= 0.25.1 =
+* FluentComments: the comment block the theme adds keeps working when extra CSS classes are added to it in the Site Editor.
 
 = 0.25.0 =
 * Works with FluentComments: when it is on, posts show its comment form and comments (AJAX posting, spam protection with no CAPTCHA) in place of the standard comment form, in the site's own colours, type and corners. The block sits after the Comments block in the post templates, so it can be moved or removed in the Site Editor.
