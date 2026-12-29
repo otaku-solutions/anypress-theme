@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-T = lambda s: "<?php esc_html_e( '%s', 'anypress' ); ?>" % s.replace("'", "\\'")
+T = lambda s: "<?php esc_html_e( '%s', 'anypress' ); ?>" % s.replace("'", "\\'") if s else ''
 # Text inside an HTML attribute (alt, aria-label) is escaped for attributes.
 A = lambda s: "<?php esc_attr_e( '%s', 'anypress' ); ?>" % s.replace("'", "\\'")
 IMG = lambda f: "<?php echo esc_url( get_theme_file_uri( 'assets/images/%s' ) ); ?>" % f

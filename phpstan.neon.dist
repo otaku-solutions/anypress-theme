@@ -1,0 +1,9 @@
+# PHPStan for the AnyPress theme, with WordPress's stubs. Run from tools/qa (composer install there first): composer stan
+parameters:
+    level: 5
+    phpVersion: 80100
+    paths:
+        - functions.php
+        - patterns
+    # Types written only in doc comments are hints: callers from other plugins can pass anything.
+    treatPhpDocTypesAsCertain: false
