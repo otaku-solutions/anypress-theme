@@ -59,6 +59,8 @@ jobs:
     # WordPress Coding Standards (security, translation, PHP 8.1 compatibility) and PHPStan with WordPress's stubs.
     name: Coding standards and PHPStan
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
