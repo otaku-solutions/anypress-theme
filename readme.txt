@@ -1,7 +1,7 @@
 === AnyPress ===
 Contributors: otakusolutions
 Requires at least: 7.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.25.2
 License: GPLv3 or later
