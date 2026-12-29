@@ -5,3 +5,6 @@ __pycache__/
 
 # Beads lock files
 *.gate.lock*
+
+# Code check tools (tools/qa: composer install)
+tools/qa/vendor/

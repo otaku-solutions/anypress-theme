@@ -29,27 +29,27 @@ function anypress_register_pattern_categories() {
 		'anypress/blocks-footers'         => array( __( 'AnyPress Blocks: Footers', 'anypress' ), __( 'Site footers: columns of links, or one line.', 'anypress' ) ),
 		'anypress/blocks-shop'            => array( __( 'AnyPress Blocks: Shop', 'anypress' ), __( 'Products from the shop (FluentCart): product lists with or without filters, and the headings of category and brand pages.', 'anypress' ) ),
 		// The same category the store template's starter pages use, so the site tools find both.
-		'anypress/pages'    => array( __( 'Starter pages', 'anypress' ), __( 'Whole pages to start from, for this kind of website.', 'anypress' ) ),
+		'anypress/pages'                  => array( __( 'Starter pages', 'anypress' ), __( 'Whole pages to start from, for this kind of website.', 'anypress' ) ),
 		// Kits: sections designed together for one kind of business, each with its own style variation.
-		'anypress/kit-home-services' => array( __( 'Kit: Home services (Ridge)', 'anypress' ), __( 'Sections for trades and home services. They look as designed with the Ridge style.', 'anypress' ) ),
-		'anypress/kit-electrical'    => array( __( 'Kit: Electricians (Circuit)', 'anypress' ), __( 'Sections for electricians and electrical contractors. They look as designed with the Circuit style.', 'anypress' ) ),
-		'anypress/kit-food'          => array( __( 'Kit: Food and drink (Hearth)', 'anypress' ), __( 'Sections for cafés, bakeries and restaurants. They look as designed with the Hearth style.', 'anypress' ) ),
-		'anypress/kit-wellness'      => array( __( 'Kit: Wellness (Still)', 'anypress' ), __( 'Sections for spas, therapists and studios. They look as designed with the Still style.', 'anypress' ) ),
-		'anypress/kit-professional'  => array( __( 'Kit: Professional services (Ledger)', 'anypress' ), __( 'Sections for accountants, lawyers, consultants and agencies. They look as designed with the Ledger style.', 'anypress' ) ),
-		'anypress/kit-shop'          => array( __( 'Kit: Online shop (Parcel)', 'anypress' ), __( 'Sections for online shops and makers. They look as designed with the Parcel style.', 'anypress' ) ),
-		'anypress/kit-courses'       => array( __( 'Kit: Courses and community (Chapter)', 'anypress' ), __( 'Sections for online courses, coaching and memberships. They look as designed with the Chapter style.', 'anypress' ) ),
-		'anypress/kit-salon'         => array( __( 'Kit: Salon and beauty (Gloss)', 'anypress' ), __( 'Sections for hair salons, barbers and beauty studios. They look as designed with the Gloss style.', 'anypress' ) ),
-		'anypress/kit-community'     => array( __( 'Kit: Associations, chambers and churches (Commons)', 'anypress' ), __( 'Sections for chambers of commerce, associations, clubs, nonprofits and churches. They look as designed with the Commons style.', 'anypress' ) ),
-		'anypress/kit-fitness'       => array( __( 'Kit: Gym and classes (Rep)', 'anypress' ), __( 'Sections for gyms, boxing clubs and fitness studios. They look as designed with the Rep style.', 'anypress' ) ),
-		'anypress/kit-portfolio'     => array( __( 'Kit: Creative portfolio (Frame)', 'anypress' ), __( 'Sections for photographers, designers, illustrators and architects. They look as designed with the Frame style.', 'anypress' ) ),
-		'anypress/kit-real-estate'   => array( __( 'Kit: Real estate (Keystone)', 'anypress' ), __( 'Sections for estate agents, realtors and property managers. They look as designed with the Keystone style.', 'anypress' ) ),
-		'anypress/kit-software'      => array( __( 'Kit: Startup and software (Launch)', 'anypress' ), __( 'Sections for software products, apps and startups. They look as designed with the Launch style.', 'anypress' ) ),
-		'anypress/kit-magazine'      => array( __( 'Kit: Blog and magazine (Byline)', 'anypress' ), __( 'Sections for blogs, magazines, newsletters and writers. They look as designed with the Byline style.', 'anypress' ) ),
-		'anypress/kit-regulated'     => array( __( 'Kit: Regulated health products (Assay)', 'anypress' ), __( 'Sections for shops that sell peptides, supplements, CBD and other products that need lab results and careful wording. They look as designed with the Assay style.', 'anypress' ) ),
-		'anypress/kit-franchise'     => array( __( 'Kit: Franchise and multi-location (Branch)', 'anypress' ), __( 'Sections for franchises and businesses with several locations. They look as designed with the Branch style.', 'anypress' ) ),
-		'anypress/kit-store'         => array( __( 'Kit: Clothing store (Aisle)', 'anypress' ), __( 'Sections for online shops on FluentCart, written for a clothing brand. They look as designed with the Aisle style.', 'anypress' ) ),
+		'anypress/kit-home-services'      => array( __( 'Kit: Home services (Ridge)', 'anypress' ), __( 'Sections for trades and home services. They look as designed with the Ridge style.', 'anypress' ) ),
+		'anypress/kit-electrical'         => array( __( 'Kit: Electricians (Circuit)', 'anypress' ), __( 'Sections for electricians and electrical contractors. They look as designed with the Circuit style.', 'anypress' ) ),
+		'anypress/kit-food'               => array( __( 'Kit: Food and drink (Hearth)', 'anypress' ), __( 'Sections for cafés, bakeries and restaurants. They look as designed with the Hearth style.', 'anypress' ) ),
+		'anypress/kit-wellness'           => array( __( 'Kit: Wellness (Still)', 'anypress' ), __( 'Sections for spas, therapists and studios. They look as designed with the Still style.', 'anypress' ) ),
+		'anypress/kit-professional'       => array( __( 'Kit: Professional services (Ledger)', 'anypress' ), __( 'Sections for accountants, lawyers, consultants and agencies. They look as designed with the Ledger style.', 'anypress' ) ),
+		'anypress/kit-shop'               => array( __( 'Kit: Online shop (Parcel)', 'anypress' ), __( 'Sections for online shops and makers. They look as designed with the Parcel style.', 'anypress' ) ),
+		'anypress/kit-courses'            => array( __( 'Kit: Courses and community (Chapter)', 'anypress' ), __( 'Sections for online courses, coaching and memberships. They look as designed with the Chapter style.', 'anypress' ) ),
+		'anypress/kit-salon'              => array( __( 'Kit: Salon and beauty (Gloss)', 'anypress' ), __( 'Sections for hair salons, barbers and beauty studios. They look as designed with the Gloss style.', 'anypress' ) ),
+		'anypress/kit-community'          => array( __( 'Kit: Associations, chambers and churches (Commons)', 'anypress' ), __( 'Sections for chambers of commerce, associations, clubs, nonprofits and churches. They look as designed with the Commons style.', 'anypress' ) ),
+		'anypress/kit-fitness'            => array( __( 'Kit: Gym and classes (Rep)', 'anypress' ), __( 'Sections for gyms, boxing clubs and fitness studios. They look as designed with the Rep style.', 'anypress' ) ),
+		'anypress/kit-portfolio'          => array( __( 'Kit: Creative portfolio (Frame)', 'anypress' ), __( 'Sections for photographers, designers, illustrators and architects. They look as designed with the Frame style.', 'anypress' ) ),
+		'anypress/kit-real-estate'        => array( __( 'Kit: Real estate (Keystone)', 'anypress' ), __( 'Sections for estate agents, realtors and property managers. They look as designed with the Keystone style.', 'anypress' ) ),
+		'anypress/kit-software'           => array( __( 'Kit: Startup and software (Launch)', 'anypress' ), __( 'Sections for software products, apps and startups. They look as designed with the Launch style.', 'anypress' ) ),
+		'anypress/kit-magazine'           => array( __( 'Kit: Blog and magazine (Byline)', 'anypress' ), __( 'Sections for blogs, magazines, newsletters and writers. They look as designed with the Byline style.', 'anypress' ) ),
+		'anypress/kit-regulated'          => array( __( 'Kit: Regulated health products (Assay)', 'anypress' ), __( 'Sections for shops that sell peptides, supplements, CBD and other products that need lab results and careful wording. They look as designed with the Assay style.', 'anypress' ) ),
+		'anypress/kit-franchise'          => array( __( 'Kit: Franchise and multi-location (Branch)', 'anypress' ), __( 'Sections for franchises and businesses with several locations. They look as designed with the Branch style.', 'anypress' ) ),
+		'anypress/kit-store'              => array( __( 'Kit: Clothing store (Aisle)', 'anypress' ), __( 'Sections for online shops on FluentCart, written for a clothing brand. They look as designed with the Aisle style.', 'anypress' ) ),
 		// Starting structures for blog posts (how-to, list, review).
-		'anypress/posts'             => array( __( 'Post outlines', 'anypress' ), __( 'Starting structures for common kinds of blog post.', 'anypress' ) ),
+		'anypress/posts'                  => array( __( 'Post outlines', 'anypress' ), __( 'Starting structures for common kinds of blog post.', 'anypress' ) ),
 	);
 	foreach ( $categories as $slug => $category ) {
 		if ( WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( $slug ) ) {
@@ -209,8 +209,8 @@ function anypress_fluent_cart_styles() {
 		$css  = wp_style_engine_get_styles( array( 'typography' => $type ) );
 		return $css['css'] ?? '';
 	};
-	$buttons  = '.fluent-cart-add-to-cart-button,.fluent-cart-direct-checkout-button,.fct-product-view-button,.fct-review-cta-btn,.fct-review-submit-btn';
-	$headings = '.fct-product-card-title,.fct-product-list-heading,.fct-reviews-section-title,.fct-review-drawer-title';
+	$buttons   = '.fluent-cart-add-to-cart-button,.fluent-cart-direct-checkout-button,.fct-product-view-button,.fct-review-cta-btn,.fct-review-submit-btn';
+	$headings  = '.fct-product-card-title,.fct-product-list-heading,.fct-reviews-section-title,.fct-review-drawer-title';
 
 	// The corners photos have in this style (core Image), else the theme's medium corner.
 	$radius = wp_get_global_styles( array( 'blocks', 'core/image', 'border', 'radius' ) );
@@ -240,13 +240,13 @@ function anypress_fluent_cart_styles() {
 	$css .= 'body:has(header .fct-mini-cart-button) .fct-cart-drawer-open-btn{display:none}';
 	// A category page (FluentCart's own template) opens on a band of the brand's soft colour, with thread rings at its
 	// right, like the theme's other page openings; the band runs edge to edge without widening the page.
-	$band  = 'border-image:linear-gradient(var(--wp--preset--color--primary-accent) 0 0) fill 0//0 100vmax;color:var(--wp--preset--color--main)';
-	$css  .= 'body.tax-product-categories main>.wp-block-query-title{margin-top:0!important;padding-top:var(--wp--preset--spacing--xx-large)!important;padding-bottom:var(--wp--preset--spacing--x-large);position:relative;isolation:isolate;' . $band . '}';
-	$css  .= 'body.tax-product-categories main>.wp-block-query-title:has(+.wp-block-term-description){padding-bottom:var(--wp--preset--spacing--small)}';
-	$css  .= 'body.tax-product-categories main>.wp-block-query-title+.wp-block-term-description{margin-top:0!important;padding-bottom:var(--wp--preset--spacing--x-large);font-size:var(--wp--preset--font-size--large);' . $band . '}';
-	$css  .= 'body.tax-product-categories main>.wp-block-query-title+.wp-block-term-description>*{max-width:44rem;margin:0}';
-	$css  .= 'body.tax-product-categories main>.wp-block-query-title::after{content:"";position:absolute;right:0;top:0;width:22rem;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,color-mix(in srgb,var(--wp--preset--color--primary) 22%,transparent) 0 .09rem,transparent .09rem 1.1rem);-webkit-mask:radial-gradient(circle,black 55%,transparent 71%);mask:radial-gradient(circle,black 55%,transparent 71%);pointer-events:none;z-index:-1}';
-	$css  .= 'body.tax-product-categories .wp-site-blocks>main{margin-block-start:0}@media (max-width:781px){body.tax-product-categories main>.wp-block-query-title::after{width:10rem;top:auto;bottom:0;opacity:.6}}';
+	$band = 'border-image:linear-gradient(var(--wp--preset--color--primary-accent) 0 0) fill 0//0 100vmax;color:var(--wp--preset--color--main)';
+	$css .= 'body.tax-product-categories main>.wp-block-query-title{margin-top:0!important;padding-top:var(--wp--preset--spacing--xx-large)!important;padding-bottom:var(--wp--preset--spacing--x-large);position:relative;isolation:isolate;' . $band . '}';
+	$css .= 'body.tax-product-categories main>.wp-block-query-title:has(+.wp-block-term-description){padding-bottom:var(--wp--preset--spacing--small)}';
+	$css .= 'body.tax-product-categories main>.wp-block-query-title+.wp-block-term-description{margin-top:0!important;padding-bottom:var(--wp--preset--spacing--x-large);font-size:var(--wp--preset--font-size--large);' . $band . '}';
+	$css .= 'body.tax-product-categories main>.wp-block-query-title+.wp-block-term-description>*{max-width:44rem;margin:0}';
+	$css .= 'body.tax-product-categories main>.wp-block-query-title::after{content:"";position:absolute;right:0;top:0;width:22rem;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,color-mix(in srgb,var(--wp--preset--color--primary) 22%,transparent) 0 .09rem,transparent .09rem 1.1rem);-webkit-mask:radial-gradient(circle,black 55%,transparent 71%);mask:radial-gradient(circle,black 55%,transparent 71%);pointer-events:none;z-index:-1}';
+	$css .= 'body.tax-product-categories .wp-site-blocks>main{margin-block-start:0}@media (max-width:781px){body.tax-product-categories main>.wp-block-query-title::after{width:10rem;top:auto;bottom:0;opacity:.6}}';
 	// The Shop page's categories (FluentCart's Product Categories List) as a row of chips above the products.
 	$css .= '.anypress-category-chips .fct-categories-list{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--wp--preset--spacing--small);list-style:none;margin:0 0 var(--wp--preset--spacing--large);padding:0}.anypress-category-chips .fct-category-link{display:inline-block;padding:.55em 1.2em;border:1px solid var(--wp--preset--color--border-light);border-radius:var(--fct-card-radius);color:inherit;text-decoration:none;font-size:var(--wp--preset--font-size--small)}.anypress-category-chips .fct-category-link:hover,.anypress-category-chips .fct-category-link:focus-visible{border-color:currentColor}.anypress-category-chips .fct-category-count{display:none}';
 	// Quick view (the window "View Options" opens) takes the style's corners too.
@@ -332,7 +332,7 @@ function anypress_wishio_styles() {
 	if ( ! defined( 'WISHIO_FCT_VERSION' ) ) {
 		return;
 	}
-	$color = function ( $path, $fallback ) {
+	$color  = function ( $path, $fallback ) {
 		$value = wp_get_global_styles( $path );
 		$value = is_string( $value ) ? preg_replace( '/^var:preset\|color\|([a-z0-9-]+)$/', 'var(--wp--preset--color--$1)', $value ) : '';
 		return preg_match( '/^(var\(--wp--preset--color--[a-z0-9-]+\)|#[0-9a-fA-F]{3,8})$/', $value ) ? $value : $fallback;
@@ -539,7 +539,7 @@ function anypress_shop_links_block( $block, $type, $position, $anchor ) {
 		. '<!-- wp:fluent-cart/customer-dashboard-button {"display_type":"link","button_text":"' . $account . '"} /-->'
 		. '<!-- wp:fluent-cart/mini-cart {"show_total_price":false,"count_mode":"total_quantity"} /-->'
 		. '</div><!-- /wp:group -->';
-	$parsed = parse_blocks( $markup );
+	$parsed  = parse_blocks( $markup );
 	return $parsed[0] ?? $block;
 }
 add_filter( 'hooked_block_core/group', 'anypress_shop_links_block', 10, 4 );
@@ -620,7 +620,7 @@ function anypress_fluent_comments_handles( $instance ) {
 	}
 	$post_id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : (int) get_the_ID();
 	$type    = $post_id ? get_post_type( $post_id ) : false;
-	return $type && \FluentComments\App\Services\Helper::isFluentCommentsPostType( $type );
+	return $type && \FluentComments\App\Services\Helper::isFluentCommentsPostType( $type ); // @phpstan-ignore class.notFound (FluentComments is checked above.)
 }
 
 /**
@@ -680,7 +680,7 @@ function anypress_fluent_comments_styles() {
 		'--fcom-font-size-base'       => 'var(--wp--preset--font-size--small)',
 		'--fcom-font-size-title'      => 'var(--wp--preset--font-size--large)',
 	);
-	$css = '.fluent-comments-block{';
+	$css   = '.fluent-comments-block{';
 	foreach ( $vars as $name => $value ) {
 		$css .= $name . ':' . $value . ';';
 	}
