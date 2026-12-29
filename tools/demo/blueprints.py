@@ -9,8 +9,10 @@ file comes from an address any site may read, and nothing is pinned, so a demo a
 
 - the theme and AnyPress Blocks: their newest release zips, from api.anypress.io (GitHub's release downloads can't be
   read by another site);
-- the demo's own files and photos: raw.githubusercontent.com on main, one writeFile each (no git step, which needs
-  Playground's download helper). Only the kit's own files and photos/; demos in subfolders have their own builds.
+- the demo's own files and photos: demo.anypress.site/files/, one writeFile each (no git step, which needs Playground's
+  download helper). It holds this repository's demo/ folder from the release the AnyPress store template pins, and any
+  site may read it; raw.githubusercontent.com refuses requests at times, and the demo then doesn't start. Only the
+  kit's own files and photos/; demos in subfolders have their own builds.
 
 A shop kit (one with shop.json) also gets FluentCart from wordpress.org, its free Customer Rights add-on (from the
 store template's copy), and a small must-use plugin that teaches
@@ -29,18 +31,19 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEMO = os.path.join(ROOT, "demo")
-RAW = "https://raw.githubusercontent.com/otaku-solutions/anypress-theme/main/"
+FILES = "https://demo.anypress.site/files/"
+RAW = FILES + "anypress-theme/"
 ZIPS = "https://api.anypress.io/branding/demo-files/"
 THEME_DIR = "/wordpress/wp-content/themes/anypress"
 # Files the build reads; strings.txt and the photo credits are for people and tools, not the demo.
 DATA = {".php", ".json"}
 PHOTOS = {".jpg", ".jpeg", ".png", ".webp"}
 # The store template's site types, read by AnyPress Client.
-ROLES = "https://raw.githubusercontent.com/otaku-solutions/anypress-api/main/templates/anypress-store/roles.json"
+ROLES = FILES + "anypress-api/templates/anypress-store/roles.json"
 CLIENT_DATA = "/wordpress/wp-content/plugins/anypress-client-data"
 # FluentCart's free Customer Rights add-on (the EU cancellation form). FluentCart's own add-on downloads can't be read
-# by another site, so shop demos take the copy the store template ships, from raw.githubusercontent.com.
-CUSTOMER_RIGHTS = "https://raw.githubusercontent.com/otaku-solutions/anypress-api/main/templates/anypress-store/plugins/fluent-cart-customer-rights-0.1.3.zip"
+# by another site, so shop demos take the copy the store template ships.
+CUSTOMER_RIGHTS = FILES + "anypress-api/templates/anypress-store/plugins/fluent-cart-customer-rights-0.1.3.zip"
 
 
 def kit_files(kit):

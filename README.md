@@ -77,10 +77,10 @@ npm run demo -- branch           # the Branch (swim school franchise) demo
 Every kit's demo also opens in WordPress Playground in your browser, with nothing to install:
 
 ```
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/otaku-solutions/anypress-theme/main/demo/<kit>/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://demo.anypress.site/files/anypress-theme/demo/<kit>/blueprint.json
 ```
 
-Each `demo/<kit>/blueprint.json` installs the latest theme and AnyPress Blocks releases and Fluent Forms, then builds the demo from `main`, so the links never need a version bump. Every file comes from an address any site can read, so the Blueprints also run on a copy of Playground without a download helper of its own. `python3 tools/demo/blueprints.py` writes them from each demo folder's files; run it after adding or removing a demo file (CI checks they are up to date).
+Each `demo/<kit>/blueprint.json` installs the latest theme and AnyPress Blocks releases and Fluent Forms, then builds the demo from its files on demo.anypress.site, which serves the `demo/` folder of the newest theme release, so the links never need a version bump. Every file comes from an address any site can read, so the Blueprints also run on a copy of Playground without a download helper of its own. `python3 tools/demo/blueprints.py` writes them from each demo folder's files; run it after adding or removing a demo file (CI checks they are up to date).
 
 
 A kit's demo is built by `demo/<kit>/build.php` (trade kits share `demo/trades.php`; shop kits on FluentCart share `demo/shop.php`, which also makes the products, prices, reviews, coupons, shipping and tax from the kit's `shop.json`) from the kit's own pages and sections plus a sample business's words, photos, forms, menus and blog posts. Set `ANYPRESS_BLOCKS` to a local AnyPress Blocks folder to test against it instead of its latest release. The demo folder is left out of the release zip.
